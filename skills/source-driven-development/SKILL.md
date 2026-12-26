@@ -39,14 +39,20 @@ DETECT ──→ FETCH ──→ IMPLEMENT ──→ CITE
 
 Read the project's dependency file to identify exact versions:
 
-```
-package.json    → Node/React/Vue/Angular/Svelte
-composer.json   → PHP/Symfony/Laravel
-requirements.txt / pyproject.toml → Python/Django/Flask
-go.mod          → Go
-Cargo.toml      → Rust
-Gemfile         → Ruby/Rails
-```
+| Manifest | Stack | Where the versions are |
+|----------|-------|------------------------|
+| `package.json` | Node / React / Vue / Angular / Svelte | `dependencies`, `devDependencies` (check the lockfile for exact resolved versions) |
+| `composer.json` | PHP / Symfony / Laravel | `require`, `require-dev` |
+| `requirements.txt` / `pyproject.toml` | Python / Django / Flask | pinned lines in `requirements.txt`; `[project] dependencies` or `[tool.poetry.dependencies]` in `pyproject.toml` |
+| `go.mod` | Go | `require` block |
+| `Cargo.toml` | Rust | `[dependencies]`, `[dev-dependencies]` (`Cargo.lock` for resolved versions) |
+| `Gemfile` | Ruby / Rails | `gem` lines (`Gemfile.lock` for resolved versions) |
+| `pom.xml` / `build.gradle(.kts)` | Java / Kotlin / Spring | `<dependency>` entries; `dependencies {}` block |
+| `*.csproj` / `packages.config` | .NET / C# | `<PackageReference>` entries |
+| `pubspec.yaml` | Dart / Flutter | `dependencies`, `dev_dependencies` (`pubspec.lock` for resolved versions) |
+| `mix.exs` | Elixir / Phoenix | `deps/0` function |
+
+If a project has several manifests (for example a Python backend and a `package.json` frontend), detect each one and state both stacks.
 
 State what you found explicitly:
 
